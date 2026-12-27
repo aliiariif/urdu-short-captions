@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,000
+Yeh offer sirf aaj ke liye hai aur delivery bilkul free hai
+
+2
+00:00:03,000 --> 00:00:05,500
+Sirf 500 rupay mein ghar baithe order karein
+
+3
+00:00:05,500 --> 00:00:08,000
+ابھی آرڈر کریں، اسٹاک محدود ہے
