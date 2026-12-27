@@ -2,6 +2,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
+const path = require('node:path');
 const { parseSrt, splitCues, toAss, toVtt } = require('../src/index');
 
 const SAMPLE = `1
@@ -40,6 +42,20 @@ test('toAss produces a 1080x1920 safe-zone style and highlights keywords', () =>
   assert.match(ass, /PlayResY: 1920/);
   assert.match(ass, /Style: RomanUrdu,Montserrat,64/);
   assert.match(ass, /\{\\c&H1DFAD7&\}free\{\\c&HFFFFFF&\}/);
+});
+
+test('toAss accepts a custom font size', () => {
+  const ass = toAss(parseSrt(SAMPLE), { style: 'roman', fontSize: 48 });
+  assert.match(ass, /Style: RomanUrdu,Montserrat,48/);
+});
+
+test('CLI --font-size applies the custom ASS font size', () => {
+  const output = execFileSync(
+    process.execPath,
+    [path.join(__dirname, '..', 'bin', 'cli.js'), path.join(__dirname, '..', 'examples', 'sample.srt'), '--font-size', '48'],
+    { encoding: 'utf8' }
+  );
+  assert.match(output, /Style: RomanUrdu,Montserrat,48/);
 });
 
 test('toAss urdu style uses a Nastaleeq font', () => {
