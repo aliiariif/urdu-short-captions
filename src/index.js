@@ -124,8 +124,12 @@ const STYLES = {
   },
 };
 
-function toAss(cues, { style = 'roman', keywords = [] } = {}) {
+function toAss(cues, { style = 'roman', keywords = [], fontSize } = {}) {
   const s = STYLES[style] || STYLES.roman;
+  if (fontSize !== undefined && (!Number.isFinite(fontSize) || fontSize <= 0)) {
+    throw new Error('fontSize must be a positive number');
+  }
+  const size = fontSize === undefined ? s.size : fontSize;
   const header = [
     '[Script Info]',
     'Title: Urdu Short Captions',
@@ -136,7 +140,7 @@ function toAss(cues, { style = 'roman', keywords = [] } = {}) {
     '',
     '[V4+ Styles]',
     'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
-    `Style: ${s.name},${s.font},${s.size},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,${s.marginV},1`,
+    `Style: ${s.name},${s.font},${size},&H00FFFFFF,&H000000FF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,1,2,80,80,${s.marginV},1`,
     '',
     '[Events]',
     'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text',
