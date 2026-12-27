@@ -15,6 +15,7 @@ Options:
   --format <ass|vtt>       Output format (default: ass)
   --keywords <a,b,c>       Words to highlight (numbers are always highlighted)
   --max-words <n>          Max words per caption (default: 5)
+  --font-size <n>          ASS caption font size (default depends on style)
   -o, --output <file>      Write to file instead of stdout
   -h, --help               Show this help
 
@@ -32,6 +33,7 @@ function parseArgs(argv) {
     else if (arg === '--format') args.format = argv[++i];
     else if (arg === '--keywords') args.keywords = argv[++i].split(',').map((k) => k.trim()).filter(Boolean);
     else if (arg === '--max-words') args.maxWords = Number(argv[++i]);
+    else if (arg === '--font-size') args.fontSize = Number(argv[++i]);
     else if (arg === '-o' || arg === '--output') args.output = argv[++i];
     else if (!arg.startsWith('-')) args.input = arg;
     else throw new Error(`Unknown option: ${arg}`);
@@ -47,6 +49,9 @@ function main() {
   }
   if (!['roman', 'urdu'].includes(args.style)) throw new Error('--style must be "roman" or "urdu"');
   if (!['ass', 'vtt'].includes(args.format)) throw new Error('--format must be "ass" or "vtt"');
+  if (args.fontSize !== undefined && (!Number.isFinite(args.fontSize) || args.fontSize <= 0)) {
+    throw new Error('--font-size must be a positive number');
+  }
 
   const cues = splitCues(parseSrt(fs.readFileSync(args.input, 'utf8')), {
     maxWords: args.maxWords,
@@ -56,7 +61,7 @@ function main() {
   const output =
     args.format === 'vtt'
       ? toVtt(cues)
-      : toAss(cues, { style: args.style, keywords: args.keywords });
+      : toAss(cues, { style: args.style, keywords: args.keywords, fontSize: args.fontSize });
 
   if (args.output) {
     fs.writeFileSync(args.output, output);
