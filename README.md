@@ -39,6 +39,7 @@ const ass = toAss(cues, { style: 'roman', keywords: ['free', 'offer'] });
 | `--format ass\|vtt` | Output format (default `ass`) |
 | `--keywords a,b,c` | Words to highlight |
 | `--max-words n` | Max words per caption (default `5`) |
+| `--font-size n` | ASS caption font size (uses the style default when omitted) |
 | `-o file` | Write to a file instead of stdout |
 
 Try the included example:
